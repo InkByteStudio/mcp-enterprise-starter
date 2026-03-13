@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mcp_enterprise
+      POSTGRES_USER: mcp_user
+      POSTGRES_PASSWORD: mcp_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mcp_user -d mcp_enterprise"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mcp-server:
+    build: .
+    environment:
+      DATABASE_URL: postgres://mcp_user:mcp_password@postgres:5432/mcp_enterprise
+      API_KEYS: dev-key-1,dev-key-2
+      ALLOWED_TABLES: departments,users,projects
+      SENSITIVE_COLUMNS: email,ssn
+      ROW_LIMIT: "100"
+      MAX_ROW_LIMIT: "1000"
+      RATE_LIMIT_RPM: "60"
+      MCP_TRANSPORT: stdio
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

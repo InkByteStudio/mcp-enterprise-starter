@@ -1,0 +1,39 @@
+{
+  "_comment": "Copy the relevant section into your Claude Desktop or VS Code MCP configuration",
+  "claude_desktop": {
+    "mcpServers": {
+      "enterprise-db": {
+        "command": "node",
+        "args": ["dist/server.js"],
+        "cwd": "/path/to/mcp-enterprise-starter",
+        "env": {
+          "DATABASE_URL": "postgres://mcp_user:mcp_password@localhost:5432/mcp_enterprise",
+          "API_KEYS": "your-api-key",
+          "ALLOWED_TABLES": "departments,users,projects",
+          "SENSITIVE_COLUMNS": "email,ssn",
+          "ROW_LIMIT": "100",
+          "MAX_ROW_LIMIT": "1000"
+        }
+      }
+    }
+  },
+  "vscode": {
+    "mcp": {
+      "servers": {
+        "enterprise-db": {
+          "command": "node",
+          "args": ["dist/server.js"],
+          "cwd": "${workspaceFolder}/../mcp-enterprise-starter",
+          "env": {
+            "DATABASE_URL": "postgres://mcp_user:mcp_password@localhost:5432/mcp_enterprise",
+            "API_KEYS": "your-api-key",
+            "ALLOWED_TABLES": "departments,users,projects",
+            "SENSITIVE_COLUMNS": "email,ssn",
+            "ROW_LIMIT": "100",
+            "MAX_ROW_LIMIT": "1000"
+          }
+        }
+      }
+    }
+  }
+}
